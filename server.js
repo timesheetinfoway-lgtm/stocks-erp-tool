@@ -7,8 +7,7 @@ require('dotenv').config();
 
 const app = express();
 
-app.use(cors('*'));
-
+app.use(cors());
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
@@ -22,7 +21,6 @@ const pool = new Pool({
 
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-// Routes
 app.use('/api', require('./Router/Inventory.router'));
 app.use('/api', require('./Router/Godown.router'));
 app.use('/api', require('./Router/Admin.router'));
@@ -35,11 +33,10 @@ app.use('/api', require('./Router/Payments.router'));
 app.use('/api', require('./Router/Delivery.router'));
 app.use('/api', require('./Router/Company.router'));
 app.use('/api/binvent', require('./Router/Binvent.router'));
-app.use('/api', require('./Router/Billing.router'));
+app.use('/api/', require('./Router/Billing.router'));
 app.use('/api', require('./Router/Purchase.router'));
 app.use('/api', require('./Router/Reports.router'));
 
-// Global error handler
 app.use((err, req, res, next) => {
   console.error('🔥 Error:', err.stack || err);
   res.status(500).json({
@@ -49,6 +46,6 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Server running on port ${PORT}`);
+app.listen(5000, "0.0.0.0", () => {
+  console.log("Server running on port 5000");
 });
